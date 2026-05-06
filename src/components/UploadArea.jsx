@@ -4,6 +4,7 @@ import { UploadCloud, Image as ImageIcon } from 'lucide-react';
 const UploadArea = ({ onImageUpload }) => {
   const [isDragging, setIsDragging] = useState(false);
   const [previewUrl, setPreviewUrl] = useState(null);
+  const [urlInput, setUrlInput] = useState('');
   const fileInputRef = useRef(null);
 
   const handleDragOver = (e) => {
@@ -38,6 +39,17 @@ const UploadArea = ({ onImageUpload }) => {
     processFile(file);
   };
 
+  const handleUrlSubmit = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (urlInput && urlInput.trim() !== '') {
+      setPreviewUrl(urlInput);
+      if (onImageUpload) {
+        onImageUpload(null, urlInput);
+      }
+    }
+  };
+
   const handleAreaClick = () => {
     fileInputRef.current.click();
   };
@@ -49,7 +61,6 @@ const UploadArea = ({ onImageUpload }) => {
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        onClick={handleAreaClick}
       >
         <input 
           type="file" 
@@ -72,8 +83,18 @@ const UploadArea = ({ onImageUpload }) => {
               <UploadCloud size={48} className="upload-icon" />
             </div>
             <h3>Fotoğraf Yükle veya Sürükle</h3>
-            <p>Günlük (Casual) tarzınızı analiz etmek için bir kıyafet fotoğrafı ekleyin.</p>
-            <button className="btn-primary">Fotoğraf Seç</button>
+            <p>Günlük (Casual) tarzınızı analiz etmek için bir kıyafet fotoğrafı ekleyin veya bir link yapıştırın.</p>
+            <button className="btn-primary" onClick={(e) => { e.stopPropagation(); fileInputRef.current.click(); }}>Fotoğraf Seç</button>
+            <div className="url-input-container" onClick={(e) => e.stopPropagation()}>
+              <input 
+                type="url" 
+                placeholder="https://ornek.com/fotograf.jpg" 
+                className="url-input"
+                value={urlInput}
+                onChange={(e) => setUrlInput(e.target.value)}
+              />
+              <button className="btn-secondary" onClick={handleUrlSubmit}>Ekle</button>
+            </div>
           </div>
         )}
       </div>

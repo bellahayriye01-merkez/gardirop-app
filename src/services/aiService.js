@@ -77,6 +77,27 @@ export const analyzeOutfit = async (imageUrl) => {
   // 1. Görüntü İşleme: ColorThief ile görselden gerçek renk analizi yapıyoruz.
   const extractedColors = await extractColors(imageUrl);
   
+  // Olası öneri havuzları (her seferinde farklı gelmesi için)
+  const accessories = [
+    { item: 'Minimalist Gümüş Saat', reason: 'Kombininize zarif ve işlevsel bir detay ekler.', image: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=500&auto=format&fit=crop&q=60' },
+    { item: 'Klasik Güneş Gözlüğü', reason: 'Özellikle güneşli günlerde tarzınıza gizemli bir hava katar.', image: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500&auto=format&fit=crop&q=60' },
+    { item: 'Deri Bileklik', reason: 'Casual görünümünüze hafif ve karakteristik bir dokunuş yapar.', image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500&auto=format&fit=crop&q=60' }
+  ];
+
+  const shoes = [
+    { item: 'Beyaz Sneaker', reason: 'Günlük (casual) tarzın en temel parçasıdır, konforlu bir görünüm sağlar.', image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500&auto=format&fit=crop&q=60' },
+    { item: 'Siyah Loafer', reason: 'Smart-casual bir dokunuş katarak görünümü anında şıklaştırır.', image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500&auto=format&fit=crop&q=60' },
+    { item: 'Bej Süet Bot', reason: 'Tarzınızı sıcak ve sofistike tutar, günlük kullanıma çok uygundur.', image: 'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=500&auto=format&fit=crop&q=60' }
+  ];
+
+  const bags = [
+    { item: 'Kanvas Sırt Çantası', reason: 'Hem pratik hem de fazla resmi durmayan, casual tarza mükemmel uyan bir detaydır.', image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&auto=format&fit=crop&q=60' },
+    { item: 'Deri Postacı Çantası', reason: 'Klasik bir duruş sergilerken günlük kullanım için idealdir.', image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&auto=format&fit=crop&q=60' },
+    { item: 'Bez Çanta (Tote)', reason: 'Zahmetsiz, rahat ve doğa dostu bir tarz sunar.', image: 'https://images.unsplash.com/photo-1597633244018-052445cda8dc?w=500&auto=format&fit=crop&q=60' }
+  ];
+
+  const getRandomItem = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
   return new Promise((resolve) => {
     setTimeout(() => {
       resolve({
@@ -85,18 +106,15 @@ export const analyzeOutfit = async (imageUrl) => {
         recommendations: [
           {
             type: 'Aksesuar',
-            item: 'Minimalist Gümüş Saat',
-            reason: 'Beyaz tişörtün sadeliğini tamamlar ve günlük kullanıma uygundur.'
+            ...getRandomItem(accessories)
           },
           {
             type: 'Ayakkabı',
-            item: 'Beyaz Sneaker',
-            reason: 'Günlük (casual) tarzın en temel parçasıdır, konforlu bir görünüm sağlar.'
+            ...getRandomItem(shoes)
           },
           {
             type: 'Çanta',
-            item: 'Kanvas Sırt Çantası',
-            reason: 'Hem pratik hem de fazla resmi durmayan, casual tarza mükemmel uyan bir detaydır.'
+            ...getRandomItem(bags)
           }
         ]
       });

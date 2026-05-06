@@ -10,13 +10,14 @@ const LandingPage = () => {
   const handleImageUpload = async (file, url) => {
     try {
       setAnalysisState('uploading');
-      // 1. Supabase Storage'a yükle (Prototip aşamasında hata almamak için şimdilik mock url kullanabiliriz 
-      // ancak kodunuz bucket için hazır. Eğer Supabase ayarlarınız hazır değilse bu adım hata fırlatır.)
+      // 1. Supabase Storage'a yükle
       let publicUrl = url;
-      try {
-        publicUrl = await uploadImageToBucket(file);
-      } catch (uploadErr) {
-        console.warn("Storage yüklemesi başarısız, lokal URL ile devam ediliyor:", uploadErr);
+      if (file) {
+        try {
+          publicUrl = await uploadImageToBucket(file);
+        } catch (uploadErr) {
+          console.warn("Storage yüklemesi başarısız, lokal URL ile devam ediliyor:", uploadErr);
+        }
       }
 
       setAnalysisState('analyzing');
@@ -39,8 +40,8 @@ const LandingPage = () => {
       <main className="main-content">
         <section className="hero-section">
           <div className="hero-text">
-            <h2>Bugün ne giyecek?</h2>
-            <p>Kıyafetinizi yükleyin, yapay zeka destekli stil danışmanınız size en uygun casual aksesuarları önersin.</p>
+            <h2>Bugün Ne Giysem?</h2>
+            <p>Kıyafetinizi yükleyin veya bir fotoğraf linki ekleyin, yapay zeka destekli stil danışmanınız size en uygun casual aksesuarları önersin.</p>
           </div>
           
           <UploadArea onImageUpload={handleImageUpload} />
@@ -68,6 +69,7 @@ const LandingPage = () => {
                     <div className="card-header">
                       <span className="rec-type">{rec.type}</span>
                     </div>
+                    {rec.image && <div className="rec-image-container"><img src={rec.image} alt={rec.item} className="rec-image" /></div>}
                     <h4>{rec.item}</h4>
                     <p>{rec.reason}</p>
                   </div>

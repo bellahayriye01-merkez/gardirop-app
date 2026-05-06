@@ -7,7 +7,7 @@ const Header = ({ activeTab = 'stil', setActiveTab }) => {
       <div className="header-container">
         <div className="logo-section">
           <Shirt className="logo-icon" size={28} />
-          <h1 className="logo-text">Gardırop</h1>
+          <h1 className="logo-text">Bugün Ne Giysem?</h1>
         </div>
         <nav className="nav-menu">
           <a 
