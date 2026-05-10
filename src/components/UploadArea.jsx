@@ -4,7 +4,8 @@ import { UploadCloud, Image as ImageIcon } from 'lucide-react';
 const UploadArea = ({ onImageUpload }) => {
   const [isDragging, setIsDragging] = useState(false);
   const [previewUrl, setPreviewUrl] = useState(null);
-  const [urlInput, setUrlInput] = useState('');
+  const [category, setCategory] = useState('Üst Giyim');
+  const [season, setSeason] = useState('Dört Mevsim');
   const fileInputRef = useRef(null);
 
   const handleDragOver = (e) => {
@@ -22,7 +23,7 @@ const UploadArea = ({ onImageUpload }) => {
       const url = URL.createObjectURL(file);
       setPreviewUrl(url);
       if (onImageUpload) {
-        onImageUpload(file, url);
+        onImageUpload(file, url, category, season);
       }
     }
   };
@@ -39,28 +40,50 @@ const UploadArea = ({ onImageUpload }) => {
     processFile(file);
   };
 
-  const handleUrlSubmit = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (urlInput && urlInput.trim() !== '') {
-      setPreviewUrl(urlInput);
-      if (onImageUpload) {
-        onImageUpload(null, urlInput);
-      }
-    }
-  };
-
   const handleAreaClick = () => {
     fileInputRef.current.click();
   };
 
   return (
     <div className="upload-container">
+      <div className="category-selector-wrapper" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '16px' }}>
+        <div className="form-group">
+          <label style={{ fontSize: '0.85rem', fontWeight: 600, display: 'block', marginBottom: '8px' }}>Kategori</label>
+          <select 
+            value={category} 
+            onChange={(e) => setCategory(e.target.value)}
+            className="category-select"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <option value="Üst Giyim">Üst Giyim</option>
+            <option value="Alt Giyim">Alt Giyim</option>
+            <option value="Ayakkabı">Ayakkabı</option>
+            <option value="Aksesuar">Aksesuar</option>
+            <option value="Diğer">Diğer</option>
+          </select>
+        </div>
+
+        <div className="form-group">
+          <label style={{ fontSize: '0.85rem', fontWeight: 600, display: 'block', marginBottom: '8px' }}>Mevsim</label>
+          <select 
+            value={season} 
+            onChange={(e) => setSeason(e.target.value)}
+            className="category-select"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <option value="Dört Mevsim">Dört Mevsim</option>
+            <option value="İlkbahar/Yaz">İlkbahar/Yaz</option>
+            <option value="Sonbahar/Kış">Sonbahar/Kış</option>
+          </select>
+        </div>
+      </div>
+
       <div 
         className={`upload-zone ${isDragging ? 'dragging' : ''} ${previewUrl ? 'has-image' : ''}`}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
+        onClick={handleAreaClick}
       >
         <input 
           type="file" 
@@ -74,7 +97,7 @@ const UploadArea = ({ onImageUpload }) => {
           <div className="preview-container">
             <img src={previewUrl} alt="Yüklenen Kıyafet" className="preview-image" />
             <div className="preview-overlay">
-              <p>Değiştirmek için tıklayın</p>
+              <p>Değiştirmek için tıklayın veya sürükleyin</p>
             </div>
           </div>
         ) : (
@@ -83,18 +106,8 @@ const UploadArea = ({ onImageUpload }) => {
               <UploadCloud size={48} className="upload-icon" />
             </div>
             <h3>Fotoğraf Yükle veya Sürükle</h3>
-            <p>Günlük (Casual) tarzınızı analiz etmek için bir kıyafet fotoğrafı ekleyin veya bir link yapıştırın.</p>
+            <p>Günlük (Casual) tarzınızı analiz etmek için bir kıyafet fotoğrafı ekleyin.</p>
             <button className="btn-primary" onClick={(e) => { e.stopPropagation(); fileInputRef.current.click(); }}>Fotoğraf Seç</button>
-            <div className="url-input-container" onClick={(e) => e.stopPropagation()}>
-              <input 
-                type="url" 
-                placeholder="https://ornek.com/fotograf.jpg" 
-                className="url-input"
-                value={urlInput}
-                onChange={(e) => setUrlInput(e.target.value)}
-              />
-              <button className="btn-secondary" onClick={handleUrlSubmit}>Ekle</button>
-            </div>
           </div>
         )}
       </div>

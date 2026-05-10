@@ -46,6 +46,8 @@ export const saveOutfitAndRecommendations = async (imageUrl, aiResults) => {
         {
           image_url: imageUrl,
           detected_style: aiResults.style,
+          category: aiResults.category || 'Diğer',
+          season: aiResults.season || 'Dört Mevsim',
           primary_colors: aiResults.primaryColors
         }
       ])
@@ -106,5 +108,82 @@ export const fetchUserGardrobe = async () => {
   } catch (err) {
     console.error('Gardırop yüklenirken hata:', err);
     return [];
+  }
+};
+/**
+ * Yeni bir kombin kaydeder
+ */
+export const saveCombination = async (combinationData) => {
+  try {
+    const { data, error } = await supabase
+      .from('combinations')
+      .insert([
+        {
+          items: combinationData.items, // UUID dizisi
+          tags: combinationData.tags,
+          season: combinationData.season
+        }
+      ])
+      .select();
+
+    if (error) throw error;
+    return data;
+  } catch (err) {
+    console.error('Kombin kaydedilemedi:', err);
+    return null;
+  }
+};
+
+/**
+ * Tüm kayıtlı kombinleri getirir
+ */
+export const fetchCombinations = async () => {
+  try {
+    const { data, error } = await supabase
+      .from('combinations')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+    return data;
+  } catch (err) {
+    console.error('Kombinler yüklenemedi:', err);
+    return [];
+  }
+};
+
+/**
+ * Bir kıyafeti siler
+ */
+export const deleteOutfit = async (id) => {
+  try {
+    const { error } = await supabase
+      .from('outfits')
+      .delete()
+      .eq('id', id);
+
+    if (error) throw error;
+    return true;
+  } catch (err) {
+    console.error('Silme hatası:', err);
+    return false;
+  }
+};
+
+/**
+ * Favori durumunu değiştirir
+ */
+export const toggleFavorite = async (id, currentState) => {
+  try {
+    const { error } = await supabase
+      .from('outfits')
+      .update({ is_favorite: !currentState })
+      .eq('id', id);
+
+    if (error) throw error;
+    return true;
+  } catch (err) {
+    console.error('Favori hatası:', err);
+    return false;
   }
 };

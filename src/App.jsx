@@ -9,7 +9,9 @@ function App() {
   return (
     <div className="app-wrapper">
       <Header activeTab={activeTab} setActiveTab={setActiveTab} />
-      {activeTab === 'stil' ? <LandingPage /> : <Gallery />}
+      <main className="page-fade-in" key={activeTab}>
+        {activeTab === 'stil' ? <LandingPage /> : <Gallery />}
+      </main>
     </div>
   );
 }

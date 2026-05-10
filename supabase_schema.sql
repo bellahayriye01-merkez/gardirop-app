@@ -8,6 +8,9 @@ CREATE TABLE outfits (
     -- user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE, -- Prototip aşamasında kapalı
     image_url TEXT NOT NULL, -- Supabase Storage'daki dosya URL'si
     detected_style VARCHAR(50) NOT NULL, -- Örn: 'Casual', 'Smart-Casual'
+    category VARCHAR(50) DEFAULT 'Diğer', -- Üst, Alt, Ayakkabı, Aksesuar
+    season VARCHAR(50) DEFAULT 'Dört Mevsim', -- Yaz, Kış, Bahar
+    is_favorite BOOLEAN DEFAULT FALSE,
     primary_colors TEXT[], -- AI tarafından tespit edilen renklerin HEX kodları
     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
@@ -23,14 +26,26 @@ CREATE TABLE recommendations (
     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
--- Güvenlik (Row Level Security - RLS) Politikaları
--- Prototip (Test) aşamasında olduğumuz için herkesin okuma/yazma yapabilmesine izin veriyoruz.
+-- 3. Kombinler (Combinations) Tablosu
+-- Kullanıcıların oluşturduğu kıyafet setleri
+CREATE TABLE combinations (
+    id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+    items UUID[] NOT NULL, -- outfits(id) dizisi
+    tags TEXT[], -- ['Gündelik', 'Şık', 'Spor']
+    season VARCHAR(50), -- 'Yaz', 'Kış', 'Bahar'
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
 
+-- Güvenlik (Row Level Security - RLS) Politikaları
 ALTER TABLE outfits ENABLE ROW LEVEL SECURITY;
 ALTER TABLE recommendations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE combinations ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY "Enable read access for all users" ON outfits FOR SELECT USING (true);
 CREATE POLICY "Enable insert access for all users" ON outfits FOR INSERT WITH CHECK (true);
 
 CREATE POLICY "Enable read access for all users" ON recommendations FOR SELECT USING (true);
 CREATE POLICY "Enable insert access for all users" ON recommendations FOR INSERT WITH CHECK (true);
+
+CREATE POLICY "Enable read access for all users" ON combinations FOR SELECT USING (true);
+CREATE POLICY "Enable insert access for all users" ON combinations FOR INSERT WITH CHECK (true);

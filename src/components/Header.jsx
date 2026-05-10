@@ -5,8 +5,8 @@ const Header = ({ activeTab = 'stil', setActiveTab }) => {
   return (
     <header className="header">
       <div className="header-container">
-        <div className="logo-section">
-          <Shirt className="logo-icon" size={28} />
+        <div className="logo-section" onClick={() => setActiveTab('stil')} style={{ cursor: 'pointer' }}>
+          <Shirt className="logo-icon" size={32} />
           <h1 className="logo-text">Bugün Ne Giysem?</h1>
         </div>
         <nav className="nav-menu">
@@ -19,8 +19,8 @@ const Header = ({ activeTab = 'stil', setActiveTab }) => {
           </a>
           <a 
             href="#" 
-            className={`nav-link ${activeTab === 'galeri' ? 'active' : ''}`}
-            onClick={(e) => { e.preventDefault(); if (setActiveTab) setActiveTab('galeri'); }}
+            className={`nav-link ${activeTab === 'kombinler' ? 'active' : ''}`}
+            onClick={(e) => { e.preventDefault(); if (setActiveTab) setActiveTab('kombinler'); }}
           >
             Kombinlerim
           </a>
